@@ -515,6 +515,82 @@ textarea {
   .kobig { font-size: 27px; }
 }
 
+/* ------------------------------------------------------------ search tab */
+.searchpill {
+  display: flex; align-items: center; gap: 9px; width: 100%; margin: 0 0 14px;
+  padding: 12px 14px; border-radius: var(--r-md); text-align: left;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+  color: var(--text-2); font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.searchpill:active { transform: scale(.99); }
+.searchpill svg { width: 18px; height: 18px; stroke: var(--brand); fill: none; stroke-width: 2; stroke-linecap: round; flex: none; }
+.searchpill span { color: var(--text); font-weight: 800; }
+.searchpill small { margin-left: auto; font-size: 11px; font-weight: 700; color: var(--text-3); }
+
+.searchbar {
+  display: flex; align-items: center; gap: 9px; margin-top: 12px; padding: 11px 12px 11px 14px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md);
+  box-shadow: var(--shadow); position: sticky; top: calc(56px + env(safe-area-inset-top, 0px)); z-index: 5;
+}
+.searchbar:focus-within { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+.searchbar svg { width: 18px; height: 18px; stroke: var(--text-3); fill: none; stroke-width: 2.1; stroke-linecap: round; flex: none; }
+.searchbar input {
+  flex: 1; min-width: 0; border: 0; background: transparent; outline: none;
+  font-size: 15px; font-weight: 650; color: var(--text); padding: 0;
+}
+.searchbar input::placeholder { color: var(--text-3); font-weight: 600; }
+.searchbar input::-webkit-search-cancel-button { display: none; }
+.sclear {
+  width: 26px; height: 26px; border-radius: 50%; flex: none; display: grid; place-items: center;
+  background: var(--surface-2); color: var(--text-2); font-size: 17px; font-weight: 700; line-height: 1;
+  border: 1px solid var(--line);
+}
+.sclear:active { transform: scale(.94); }
+
+.scount { margin: 14px 2px 2px; font-size: 12.5px; font-weight: 600; color: var(--text-2); line-height: 1.5; }
+.scount b { color: var(--text); font-weight: 800; }
+.scount .scountnum { color: var(--brand); }
+
+.slist { display: flex; flex-direction: column; gap: 9px; margin-top: 10px; }
+.sresult {
+  display: block; width: 100%; text-align: left; padding: 12px 14px; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md);
+  box-shadow: 0 2px 10px rgba(9, 43, 60, .05);
+}
+.sresult:active { transform: scale(.99); background: var(--surface-2); }
+.smeta {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  font-size: 11px; font-weight: 800; color: var(--text-3); letter-spacing: .2px;
+}
+.sbadge { padding: 2px 7px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); font-size: 10.5px; font-weight: 900; }
+.sdone { margin-left: 2px; padding: 2px 7px; border-radius: 999px; background: var(--ok-soft); color: var(--ok); font-size: 10.5px; font-weight: 900; }
+.stitle { display: block; margin-top: 5px; font-size: 14.5px; font-weight: 800; letter-spacing: -.02em; color: var(--text); line-height: 1.4; }
+.ssnip { display: block; margin-top: 5px; font-size: 12.5px; line-height: 1.5; color: var(--text-2); overflow-wrap: anywhere; }
+.ssnip b {
+  display: inline-block; margin-right: 6px; padding: 1px 6px; border-radius: 6px;
+  background: var(--surface-2); color: var(--text-3); font-size: 10.5px; font-weight: 900; vertical-align: 1px;
+  border: 1px solid var(--line);
+}
+.ssub { display: block; margin-top: 6px; font-size: 11.5px; font-weight: 700; color: var(--text-3); }
+.sresult mark { background: #d7f5e9; color: #046c50; border-radius: 3px; padding: 0 2px; font-weight: 800; }
+html[data-theme="dark"] .sresult mark { background: #0d4034; color: #6ee7b7; }
+
+.shints { margin-top: 10px; }
+.shintt { font-size: 12px; font-weight: 800; color: var(--text-3); margin: 0 2px; }
+.shintchips { display: flex; gap: 8px; overflow-x: auto; padding: 8px 2px 0; scrollbar-width: none; }
+.shintchips::-webkit-scrollbar { display: none; }
+.shintchip {
+  flex: none; padding: 8px 13px; border-radius: 999px; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--line); color: var(--text);
+  font-size: 12.5px; font-weight: 700;
+}
+.shintchip:active { background: var(--brand-soft); border-color: var(--brand); }
+
+.empty { text-align: center; padding: 34px 20px; border-radius: var(--r-lg); background: var(--surface); border: 1px dashed var(--line); }
+.empty .emoji { font-size: 34px; }
+.empty h3 { margin: 12px 0 6px; font-size: 15.5px; font-weight: 800; }
+.empty p { margin: 0; color: var(--text-2); font-size: 12.5px; line-height: 1.62; }
+
 </style>
 </head>
 <body>
@@ -548,6 +624,10 @@ textarea {
     <button data-act="tab" data-tab="stats">
       <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 19.5h16"/><path d="M7 19V11"/><path d="M12 19V5.5"/><path d="M17 19v-5"/></svg></span>
       기록
+    </button>
+    <button data-act="tab" data-tab="search">
+      <span class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.6"/><path d="M16.1 16.1L21 21"/></svg></span>
+      검색
     </button>
   </nav>
 </div>
@@ -586,7 +666,7 @@ textarea {
     settings: { theme: 'system', rate: 1, autoPlay: true },
     ui: { tab: 'home', chapter: '' }
   };
-  var UI = { tab: 'home', open: '' };
+  var UI = { tab: 'home', open: '', q: '', limit: 40, askFocus: false, revealExtras: '' };
   var L = null;   // lesson state
   var R = null;   // review state
   var rate = 1;
@@ -843,7 +923,8 @@ textarea {
     chev: '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
     ear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 3-2 4-3.5 5.2C13 15.3 13 17 13 18a3 3 0 0 1-6 0"/></svg>',
     loop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a7 7 0 0 1 12-4l2 2"/><path d="M18 4v4h-4"/><path d="M20 14a7 7 0 0 1-12 4l-2-2"/><path d="M6 20v-4h4"/></svg>',
-    gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.88V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'
+    gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.88V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="M16.1 16.1L21 21"/></svg>'
   };
 
   /* -------------------------------------------------------------- chrome */
@@ -883,6 +964,8 @@ textarea {
     var html = '';
     html += '<div class="h1">한국어를 듣고, <em>영어로 말하기</em></div>';
     html += '<p class="sub">' + DATA.chapters.length + '개 챕터 · ' + TOTAL + '개 유닛 · 하루 3문장이면 충분해요</p>';
+    html += '<button class="searchpill" data-act="tab" data-tab="search">' + I.search +
+      '<span>커리큘럼 문구 검색</span><small>문장 · 표현 · 뉘앙스</small></button>';
 
     html += '<section class="hero">' +
       '<div class="hero-top">' +
@@ -937,7 +1020,7 @@ textarea {
           '<span class="unit-go">' + (d ? '완료' : '학습 ›') + '</span>' +
         '</button>';
       });
-      html += '<details class="extras"><summary>이 챕터의 추가 표현 ' + ch.extras.length + '개</summary>';
+      html += '<details class="extras" id="extras-' + ch.id + '"><summary>이 챕터의 추가 표현 ' + ch.extras.length + '개</summary>';
       ch.extras.forEach(function (e) {
         html += '<div class="ex"><span>·</span><div><b>' + esc(e.en) + '</b><br>' + esc(e.ko) + '</div></div>';
       });
@@ -945,6 +1028,10 @@ textarea {
     });
 
     main.innerHTML = html;
+    if (UI.revealExtras) {
+      var ex = document.getElementById ? document.getElementById('extras-' + UI.revealExtras) : null;
+      if (ex) ex.setAttribute('open', 'open');
+    }
   }
 
   /* --------------------------------------------------------------- lesson */
@@ -1539,13 +1626,255 @@ textarea {
     }
   }
 
+  /* ---------------------------------------------------------------- search */
+  var SF = {};    // unitId -> searchable fields
+  var EF = [];    // extra-expression entries
+  var CF = [];    // chapter entries
+
+  function normQ(s) {
+    return String(s == null ? '' : s).replace(/[\u2018\u2019\u02bc]/g, "'").toLowerCase();
+  }
+  function termsOf(q) {
+    return normQ(q).split(/\s+/).filter(function (t) { return !!t; });
+  }
+  function unitFields(u) {
+    var f = [
+      { label: '유닛 제목', text: u.title, w: 6 },
+      { label: '한국어 문장', text: u.ko, w: 5 },
+      { label: '원어민 표현', text: u.en, w: 5 },
+      { label: '상황', text: u.situation, w: 3 },
+      { label: '뉘앙스', text: u.nuance, w: 2 }
+    ];
+    var m = u.mistake || {};
+    if (m.x) f.push({ label: '직역 오답', text: m.x, w: 3 });
+    if (m.o) f.push({ label: '바른 예문', text: m.o, w: 3 });
+    if (m.why) f.push({ label: '이유', text: m.why, w: 2 });
+    (u.variants || []).forEach(function (v) {
+      f.push({ label: '변형 드릴', text: v.en, w: 3 });
+      f.push({ label: '변형 드릴 뜻', text: v.ko, w: 3 });
+    });
+    return f;
+  }
+  function buildSearchIndex() {
+    UNITS.forEach(function (r) { SF[r.id] = unitFields(r.unit); });
+    DATA.chapters.forEach(function (ch) {
+      CF.push({
+        ch: ch,
+        fields: [
+          { label: '챕터', text: ch.name, w: 5 },
+          { label: '챕터 소개', text: ch.subtitle, w: 1 },
+          { label: '챕터 설명', text: ch.tagline, w: 1 }
+        ]
+      });
+      (ch.extras || []).forEach(function (e, i) {
+        EF.push({
+          ch: ch, n: i,
+          fields: [
+            { label: '추가 표현', text: e.en, w: 4 },
+            { label: '추가 표현 뜻', text: e.ko, w: 4 }
+          ]
+        });
+      });
+    });
+  }
+
+  function markAll(text, terms) {
+    var s = String(text == null ? '' : text);
+    var lower = normQ(s);
+    var ranges = [];
+    (terms || []).forEach(function (t) {
+      if (!t) return;
+      var i = 0;
+      while ((i = lower.indexOf(t, i)) >= 0) { ranges.push([i, i + t.length]); i += t.length; }
+    });
+    if (!ranges.length) return esc(s);
+    ranges.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+    var merged = [];
+    ranges.forEach(function (r) {
+      var last = merged[merged.length - 1];
+      if (last && r[0] <= last[1]) { if (r[1] > last[1]) last[1] = r[1]; }
+      else merged.push([r[0], r[1]]);
+    });
+    var out = '', pos = 0;
+    merged.forEach(function (r) {
+      out += esc(s.slice(pos, r[0])) + '<mark>' + esc(s.slice(r[0], r[1])) + '</mark>';
+      pos = r[1];
+    });
+    return out + esc(s.slice(pos));
+  }
+
+  function snippetHtml(text, terms, width) {
+    var s = String(text == null ? '' : text);
+    var lower = normQ(s), best = -1;
+    (terms || []).forEach(function (t) {
+      if (!t) return;
+      var i = lower.indexOf(t);
+      if (i >= 0 && (best < 0 || i < best)) best = i;
+    });
+    if (best < 0) return '';
+    var w = width || 110;
+    if (s.length <= w) return markAll(s, terms);
+    var start = Math.max(0, best - 40);
+    var end = Math.min(s.length, start + w);
+    if (end < s.length) { var sp = s.lastIndexOf(' ', end); if (sp > best) end = sp; }
+    if (start > 0) { var sp0 = s.lastIndexOf(' ', start); start = sp0 > 0 ? sp0 + 1 : 0; }
+    var seg = s.slice(start, end);
+    return (start > 0 ? '… ' : '') + markAll(seg, terms) + (end < s.length ? ' …' : '');
+  }
+
+  function scoreFields(fields, terms, phrase) {
+    var hits = [], score = 0, found = {}, phraseBonus = 0;
+    for (var i = 0; i < fields.length; i++) {
+      var f = fields[i];
+      if (!f.text) continue;
+      var txt = normQ(f.text), n = 0, first = -1;
+      for (var k = 0; k < terms.length; k++) {
+        var idx = txt.indexOf(terms[k]);
+        if (idx >= 0) { n++; found[terms[k]] = 1; if (first < 0 || idx < first) first = idx; }
+      }
+      if (!n) continue;
+      score += f.w * n;
+      if (phrase.indexOf(' ') >= 0 && txt.indexOf(phrase) >= 0) phraseBonus = 4;
+      hits.push({ label: f.label, text: f.text, w: f.w, n: n, first: first });
+    }
+    for (var k2 = 0; k2 < terms.length; k2++) if (!found[terms[k2]]) return null;
+    hits.sort(function (a, b) { return (b.w * b.n) - (a.w * a.n) || a.first - b.first; });
+    return { score: score + phraseBonus, hits: hits };
+  }
+
+  function searchAll(q) {
+    var qq = String(q == null ? '' : q).trim();
+    var terms = termsOf(qq);
+    var out = { q: qq, terms: terms, total: 0, items: [] };
+    if (!terms.length) return out;
+    var phrase = normQ(qq);
+    var items = [];
+    UNITS.forEach(function (r) {
+      var res = scoreFields(SF[r.id] || [], terms, phrase);
+      if (res) items.push({ type: 'unit', key: r.id, unit: r.unit, ch: r.ch, score: res.score, hits: res.hits });
+    });
+    EF.forEach(function (x) {
+      var res = scoreFields(x.fields, terms, phrase);
+      if (res) items.push({ type: 'extra', key: x.ch.id + '-x' + x.n, extra: x.ch.extras[x.n], ch: x.ch, score: res.score, hits: res.hits });
+    });
+    CF.forEach(function (c) {
+      var res = scoreFields(c.fields, terms, phrase);
+      if (res) items.push({ type: 'chapter', key: c.ch.id, ch: c.ch, score: res.score, hits: res.hits });
+    });
+    items.sort(function (a, b) { return b.score - a.score; });
+    out.items = items;
+    out.total = items.length;
+    return out;
+  }
+
+  function searchItemHtml(it, terms) {
+    var meta, title, body = '';
+    if (it.type === 'chapter') {
+      return '<button class="sresult" data-act="search-open-ch" data-ch="' + it.ch.id + '">' +
+        '<span class="smeta"><span class="sbadge">챕터</span>' + esc(it.ch.name) + '</span>' +
+        '<span class="stitle">' + esc(it.ch.name) + '</span>' +
+        (it.ch.subtitle ? '<span class="ssnip"><b>소개</b>' + snippetHtml(it.ch.subtitle, terms, 110) + '</span>' : '') +
+        '<span class="ssub">유닛 ' + it.ch.units.length + '개 · 추가 표현 ' + it.ch.extras.length + '개</span>' +
+        '</button>';
+    }
+    if (it.type === 'extra') {
+      return '<button class="sresult" data-act="search-open-x" data-ch="' + it.ch.id + '">' +
+        '<span class="smeta"><span class="sbadge">추가 표현</span>' + esc(it.ch.name) + '</span>' +
+        '<span class="stitle">' + markAll(it.extra.en, terms) + '</span>' +
+        '<span class="ssnip">' + markAll(it.extra.ko, terms) + '</span>' +
+        '</button>';
+    }
+    var u = it.unit;
+    var done = isDone(u.id);
+    var h = '<span class="smeta"><span class="sbadge">유닛 ' + u.n + '</span>' + esc(it.ch.name) +
+      (done ? '<span class="sdone">완료</span>' : '') + '</span>' +
+      '<span class="stitle">' + markAll(u.title, terms) + '</span>';
+    var used = 0;
+    it.hits.slice(0, 4).forEach(function (hit) {
+      if (hit.label === 'Day 제목' || hit.label === '유닛 제목') return; // already the headline
+      if (used >= 3) return;
+      var sn = snippetHtml(hit.text, terms, 110);
+      if (sn) { used++; h += '<span class="ssnip"><b>' + esc(hit.label) + '</b>' + sn + '</span>'; }
+    });
+    return '<button class="sresult" data-act="search-open" data-id="' + u.id + '">' + h + '</button>';
+  }
+
+  function searchHintsHtml() {
+    var hints = ['설마', '전화', 'sorry', 'want', '시간', '부탁'];
+    var h = '<div class="shints"><div class="shintt">이런 검색어는 어때요?</div><div class="shintchips">';
+    hints.forEach(function (q) {
+      h += '<button class="shintchip" data-act="search-set" data-q="' + esc(q) + '">' + esc(q) + '</button>';
+    });
+    h += '</div></div>';
+    h += '<div class="empty" style="margin-top:16px"><div class="emoji">🔎</div><h3>어느 유닛에 있던 표현이든</h3>' +
+      '<p>유닛 제목, 한국어 문장, 원어민 표현, 뉘앙스 해설,<br>직역 오답과 변형 드릴, 추가 표현까지 한 번에 찾아요.<br>영어·한국어 구분 없이 대소문자도 가리지 않아요.</p></div>';
+    return h;
+  }
+
+  function updateSearchResults() {
+    var res = searchAll(UI.q);
+    var cnt = $('#scount'), box = $('#sresults'), clr = $('#search-clear');
+    if (clr) clr.hidden = !String(UI.q || '').trim();
+    if (!cnt || !box) return;
+    if (!res.terms.length) {
+      cnt.innerHTML = '무엇이든 좋아요 — 문장, 표현, 해설까지 찾아드려요.';
+      box.innerHTML = searchHintsHtml();
+      return;
+    }
+    if (!res.total) {
+      cnt.innerHTML = '<b>' + esc(res.q) + '</b> — 맞는 문구를 찾지 못했어요.';
+      box.innerHTML = '<div class="empty" style="margin-top:6px"><div class="emoji">🫥</div><h3>검색 결과가 없어요</h3>' +
+        '<p>다른 단어로 시도해 보세요.<br>영어는 원형 그대로(예: sorry),<br>한국어는 짧은 낱말(예: 전화)이 잘 맞아요.</p></div>';
+      return;
+    }
+    var limit = UI.limit || 40;
+    var shown = Math.min(limit, res.total);
+    var h = '';
+    res.items.slice(0, shown).forEach(function (it) { h += searchItemHtml(it, res.terms); });
+    if (res.total > shown) {
+      h += '<div style="margin-top:12px"><button class="btn block" data-act="search-more">더 보기 (' +
+        (res.total - shown) + '건)</button></div>';
+    }
+    cnt.innerHTML = '<b>' + esc(res.q) + '</b> 검색 결과 <b class="scountnum">' + res.total + '</b>건' +
+      (res.total > shown ? ' · 상위 ' + shown + '건 표시' : '');
+    box.innerHTML = h;
+  }
+
+  function renderSearch(focus) {
+    UI.tab = 'search';
+    var q = UI.q || '';
+    var h = '<div class="h1">커리큘럼 <em>검색</em></div>' +
+      '<p class="sub" style="margin-bottom:0">유닛 제목·한국어 문장·원어민 표현·뉘앙스·변형 드릴·추가 표현까지 · 영어/한국어 구분 없이</p>' +
+      '<div class="searchbar" id="searchbar">' + I.search +
+      '<input id="search-input" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="커리큘럼 검색" placeholder="예: 설마, 전화, sorry" value="' + esc(q) + '">' +
+      '<button id="search-clear" class="sclear" data-act="search-clear" aria-label="검색어 지우기"' + (q ? '' : ' hidden') + '>&times;</button>' +
+      '</div>' +
+      '<div id="scount" class="scount" aria-live="polite"></div>' +
+      '<div id="sresults" class="slist"></div>';
+    $('#main').innerHTML = h;
+    updateSearchResults();
+    if (focus) {
+      var inp = $('#search-input');
+      if (inp && inp.focus) setTimeout(function () { try { inp.focus(); } catch (e) {} }, 60);
+    }
+  }
+
+  buildSearchIndex();
+
   /* --------------------------------------------------------------- render */
   function render() {
     if (UI.tab === 'home') renderHome();
     else if (UI.tab === 'review') renderReview();
+    else if (UI.tab === 'search') renderSearch(UI.askFocus);
     else renderStats();
+    UI.askFocus = false;
     updateChrome();
     if (typeof window.scrollTo === 'function') window.scrollTo(0, 0);
+    if (UI.revealExtras) {
+      var ex = document.getElementById ? document.getElementById('extras-' + UI.revealExtras) : null;
+      if (ex && ex.scrollIntoView) ex.scrollIntoView({ block: 'center' });
+      UI.revealExtras = '';
+    }
   }
 
   /* --------------------------------------------------------------- events */
@@ -1556,8 +1885,39 @@ textarea {
 
     if (act === 'tab') {
       UI.tab = el.getAttribute('data-tab');
+      if (UI.tab === 'search') UI.askFocus = true;
       if (UI.tab !== 'review') R = null;
       render();
+      return;
+    }
+    /* search */
+    if (act === 'search-clear') {
+      UI.q = ''; UI.limit = 40;
+      var si = $('#search-input');
+      if (si) { si.value = ''; if (si.focus) si.focus(); }
+      updateSearchResults();
+      return;
+    }
+    if (act === 'search-set') {
+      UI.q = el.getAttribute('data-q') || '';
+      UI.limit = 40;
+      var si2 = $('#search-input');
+      if (si2) si2.value = UI.q;
+      updateSearchResults();
+      return;
+    }
+    if (act === 'search-more') { UI.limit = (UI.limit || 40) + 40; updateSearchResults(); return; }
+    if (act === 'search-open') { openUnit(el.getAttribute('data-id')); return; }
+    if (act === 'search-open-x') {
+      var xch = el.getAttribute('data-ch');
+      if (xch) { UI.open = xch; S.ui.chapter = xch; save(); UI.revealExtras = xch; }
+      UI.tab = 'home'; render();
+      return;
+    }
+    if (act === 'search-open-ch') {
+      var cch = el.getAttribute('data-ch');
+      if (cch) { UI.open = cch; S.ui.chapter = cch; save(); }
+      UI.tab = 'home'; render();
       return;
     }
     if (act === 'chapter') {
@@ -1714,6 +2074,15 @@ textarea {
     }
   });
 
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (t && t.id === 'search-input') {
+      UI.q = t.value;
+      UI.limit = 40;
+      updateSearchResults();
+    }
+  });
+
   document.addEventListener('change', function (e) {
     var t = e.target;
     if (t && t.id === 'restore-file') {
@@ -1773,6 +2142,7 @@ textarea {
     backupJson: backupJson,
     restore: applyBackup,
     open: openUnit,
+    search: searchAll,
     reset: function () {
       S.progress = {}; S.days = {}; S.streak = { count: 0, last: '' };
       save(); R = null; render();
